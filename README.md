@@ -32,7 +32,7 @@
 
 Every month the same question: *where did my money go?* Spreadsheets felt like homework, and banking apps only show what has already happened.
 
-The 50/30/20 rule finally gave me something simple to follow: half for needs, a third for wants, a fifth for savings. I wanted to see at a glance whether I was on track, without an account, ads or sharing my finances with a server. So I built Budget Buddy for myself.
+The 50/30/20 rule finally gave me something simple to follow. I wanted to see at a glance whether I was on track, without an account, ads or sharing my finances with a server. Budget Buddy is the app I wanted for that.
 
 ## What it does
 
@@ -49,8 +49,8 @@ The 50/30/20 rule splits net income into **50 % needs, 30 % wants and 20 % savin
 ## Engineering highlights
 
 - **Derived, not stored.** All monthly figures (target vs. actual per bucket, spent, saved, still available) are computed from income and transactions on the fly. Nothing is cached in the database, so every value updates the moment a transaction changes and can never drift out of sync.
-- **Recurring transactions as a preview.** Future months show expected recurring expenses without saving them. The real transaction is only created when the month starts, and preview and monthly rollover share the same matching rules, so what you see is what you get.
-- **Money done carefully.** Amounts are rounded to the cent where it matters, so a fully planned month never shows as overspent because of floating-point leftovers.
+- **Recurring transactions as a preview.** Future months show expected recurring expenses without saving them. The real transaction is only created when the month starts, and preview and monthly rollover share the same matching rules, so the preview and the real month always match.
+- **Rounding to the cent.** Amounts are rounded to the cent where it matters, so a fully planned month never shows as overspent because of floating-point leftovers.
 - **Time zone safe.** Month boundaries are calculated in the user's calendar, and a dedicated test runs in a different time zone (America/New_York) to prove it, because on a German device the test would always pass.
 - **Feature-based SwiftUI architecture:** Dashboard, Transactions, Income, Goals, Statistics, Summary and Settings are separate feature modules on top of shared models and pure calculation helpers.
 
@@ -88,10 +88,10 @@ Budget Buddy/
 
 ## Status
 
-Built for my own use and still growing. A public release is something I am considering.
+In daily use and still growing.
 
 ## Contact
 
-Built by **Ebenezer** ([@daebi-dev](https://github.com/daebi-dev)). Questions, ideas or feedback? I would love to hear from you, reach out via my GitHub profile.
+Built by **Ebenezer**, software engineer in Hamburg. The case study on my website explains the app in more detail: [budget-buddy](https://ebenezer.daebi.workers.dev/projekte/budget-buddy). For questions or feedback, use the [contact form](https://ebenezer.daebi.workers.dev/#kontakt).
 
 <sub>© Ebenezer. All rights reserved. This repository contains no source code of the app.</sub>
